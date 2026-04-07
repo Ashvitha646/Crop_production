@@ -1,0 +1,177 @@
+=======================================================
+   CROP YIELD PREDICTION - Real Dataset
+=======================================================
+
+--- STEP 1: Loading Dataset ---
+Total records : 49 rows
+Total columns : 6
+
+First 5 rows:
+    Crop           State  Cost_A2FL   Cost_C2  Cost_Production  Yield
+0  ARHAR   Uttar Pradesh    9794.05  23076.74          1941.55   9.83
+1  ARHAR       Karnataka   10593.15  16528.68          2172.46   7.47
+2  ARHAR         Gujarat   13468.82  19551.90          1898.30   9.59
+3  ARHAR  Andhra Pradesh   17051.66  24171.65          3670.54   6.42
+4  ARHAR     Maharashtra   17130.55  25270.26          2775.80   8.72
+
+Missing values: 0 (none - data is clean!)
+
+--- STEP 2: Data Summary ---
+
+Crop                       Records   Avg Yield (Q/Ha)
+------------------------------------------------------
+ARHAR                            5               8.41
+COTTON                           5              18.77
+GRAM                             5              10.56
+GROUNDNUT                        5              10.29
+MAIZE                            5              30.80
+MOONG                            5               4.20
+PADDY                            5              46.30
+RAPESEED AND MUSTARD             5              14.32
+SUGARCANE                        5             790.50
+WHEAT                            4              33.90
+
+Lowest  yield : 1.32 Q/Ha  --> MOONG
+Highest yield : 1015.45 Q/Ha  --> SUGARCANE
+Average yield : 98.09 Q/Ha
+
+--- STEP 3: Encoding Crops and States ---
+
+Crop encoding:
+  ARHAR                     -> 0
+  COTTON                    -> 1
+  GRAM                      -> 2
+  GROUNDNUT                 -> 3
+  MAIZE                     -> 4
+  MOONG                     -> 5
+  PADDY                     -> 6
+  RAPESEED AND MUSTARD      -> 7
+  SUGARCANE                 -> 8
+  WHEAT                     -> 9
+
+State encoding:
+  Andhra Pradesh       -> 0
+  Bihar                -> 1
+  Gujarat              -> 2
+  Haryana              -> 3
+  Karnataka            -> 4
+  Madhya Pradesh       -> 5
+  Maharashtra          -> 6
+  Orissa               -> 7
+  Punjab               -> 8
+  Rajasthan            -> 9
+  Tamil Nadu           -> 10
+  Uttar Pradesh        -> 11
+  West Bengal          -> 12
+
+--- STEP 4: Splitting Data (80% train / 20% test) ---
+Training rows : 39  (model learns from these)
+Testing rows  : 10   (used to check accuracy)
+
+--- STEP 5: Training Linear Regression Model ---
+Training complete!
+
+Coefficients (what the model learned):
+  Crop                 = +10.3115
+  State                = +1.2259
+  Cost_A2FL            = +0.0037
+  Cost_C2              = +0.0067
+  Cost_Production      = -0.0247
+  Intercept            = -211.7229
+
+--- STEP 6: Test Results (Actual vs Predicted) ---
+
+#    Crop                      State                    Actual  Predicted       Diff
+==================================================================================
+1    GRAM                      Maharashtra                8.05     -66.17     +74.22
+2    WHEAT                     Madhya Pradesh            23.59      64.79     -41.20  <-- close!
+3    WHEAT                     Uttar Pradesh             34.99     160.67    -125.68
+4    SUGARCANE                 Tamil Nadu              1015.45     726.18    +289.27
+5    GROUNDNUT                 Tamil Nadu                11.98      61.22     -49.24  <-- close!
+6    MOONG                     Karnataka                  1.32    -221.28    +222.60
+7    MOONG                     Rajasthan                  4.05    -115.58    +119.63
+8    MOONG                     Orissa                     3.01    -140.24    +143.25
+9    PADDY                     Orissa                    32.42      80.27     -47.85  <-- close!
+10   GROUNDNUT                 Maharashtra                9.33      63.97     -54.64
+
+--- STEP 7: Model Accuracy ---
+
+R2 Score  : 0.7800  (78.0% of yield variation explained)
+RMSE      : 140.98 Quintal/Ha (average prediction error)
+Verdict   : Good model - decent accuracy
+
+--- STEP 8: Predicted Yield for ALL 49 Records ---
+(This shows what the model predicts for every row in your dataset)
+
+#    Crop                      State                    Actual  Predicted       Diff
+==================================================================================
+1    ARHAR                     Uttar Pradesh              9.83     -54.58     +64.41
+2    ARHAR                     Karnataka                  7.47    -109.99    +117.46
+3    ARHAR                     Gujarat                    9.59     -74.65     +84.24
+4    ARHAR                     Andhra Pradesh             6.42     -76.55     +82.97
+5    ARHAR                     Maharashtra                8.72     -39.38     +48.10
+6    COTTON                    Maharashtra               12.69      54.00     -41.31
+7    COTTON                    Punjab                    24.39     208.73    -184.34
+8    COTTON                    Andhra Pradesh            17.83     145.87    -128.04
+9    COTTON                    Gujarat                   19.05     140.18    -121.13
+10   COTTON                    Haryana                   19.90     156.92    -137.02
+11   GRAM                      Rajasthan                  6.83    -105.29    +112.12
+12   GRAM                      Madhya Pradesh            10.29     -73.41     +83.70
+13   GRAM                      Uttar Pradesh             10.93     -31.05     +41.98
+14   GRAM                      Maharashtra                8.05     -66.17     +74.22
+15   GRAM                      Andhra Pradesh            16.69       3.98     +12.71
+16   GROUNDNUT                 Karnataka                  4.71     -94.88     +99.59
+17   GROUNDNUT                 Andhra Pradesh            11.97      39.63     -27.66
+18   GROUNDNUT                 Tamil Nadu                11.98      61.22     -49.24
+19   GROUNDNUT                 Gujarat                   13.45      62.04     -48.59
+20   GROUNDNUT                 Maharashtra                9.33      63.97     -54.64
+21   MAIZE                     Bihar                     42.95       4.54     +38.41
+22   MAIZE                     Karnataka                 31.10      10.34     +20.76
+23   MAIZE                     Rajasthan                 23.56      11.10     +12.46
+24   MAIZE                     Uttar Pradesh             13.70       8.35      +5.35
+25   MAIZE                     Andhra Pradesh            42.68     158.46    -115.78
+26   MOONG                     Orissa                     3.01    -140.24    +143.25
+27   MOONG                     Rajasthan                  4.05    -115.58    +119.63
+28   MOONG                     Karnataka                  1.32    -221.28    +222.60
+29   MOONG                     Andhra Pradesh             5.90    -101.58    +107.48
+30   MOONG                     Maharashtra                6.70     -65.28     +71.98
+31   PADDY                     Uttar Pradesh             36.61      98.10     -61.49
+32   PADDY                     Orissa                    32.42      80.27     -47.85
+33   PADDY                     West Bengal               39.04     160.94    -121.90
+34   PADDY                     Punjab                    67.41     241.56    -174.15
+35   PADDY                     Andhra Pradesh            56.00     253.31    -197.31
+36   RAPESEED AND MUSTARD      Madhya Pradesh            12.94     -13.65     +26.59
+37   RAPESEED AND MUSTARD      Rajasthan                 13.54      10.20      +3.34
+38   RAPESEED AND MUSTARD      Uttar Pradesh             13.57      33.73     -20.16
+39   RAPESEED AND MUSTARD      Gujarat                   11.61       2.50      +9.11
+40   RAPESEED AND MUSTARD      Haryana                   19.94      72.94     -53.00
+41   SUGARCANE                 Uttar Pradesh            448.89     277.48    +171.41
+42   SUGARCANE                 Karnataka                986.21     664.00    +322.21
+43   SUGARCANE                 Andhra Pradesh           757.92     693.34     +64.58
+44   SUGARCANE                 Maharashtra              744.01     666.92     +77.09
+45   SUGARCANE                 Tamil Nadu              1015.45     726.18    +289.27
+46   WHEAT                     Madhya Pradesh            23.59      64.79     -41.20
+47   WHEAT                     Punjab                    39.83     176.00    -136.17
+48   WHEAT                     Uttar Pradesh             34.99     160.67    -125.68
+49   WHEAT                     Rajasthan                 37.19     147.23    -110.04
+
+Overall R2 on full data : 0.7745
+
+--- STEP 9: New Crop Predictions ---
+(Predicting yield for new inputs not in the dataset)
+
+#    Crop                      State                 Cost A2FL  Predicted Yield
+==============================================================================
+1    PADDY                     Punjab                   25,000       238.28 Q/Ha
+2    WHEAT                     Uttar Pradesh            19,000       161.40 Q/Ha
+3    SUGARCANE                 Maharashtra              57,000       659.02 Q/Ha
+4    MAIZE                     Karnataka                14,000        13.36 Q/Ha
+5    COTTON                    Gujarat                  29,000       137.40 Q/Ha
+6    GRAM                      Rajasthan                 9,000      -101.22 Q/Ha
+7    GROUNDNUT                 Tamil Nadu               22,000        55.65 Q/Ha
+8    MOONG                     Andhra Pradesh            7,000      -101.10 Q/Ha
+
+=======================================================
+   OUTPUT SAVED TO: crop_output.txt
+   CHARTS  SAVED TO: crop_results.png
+=======================================================
